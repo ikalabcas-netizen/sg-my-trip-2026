@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng dẫn Google Classroom · Mito English</title>
+<meta name="description" content="Hướng dẫn đầy đủ cách sử dụng Google Classroom cho học viên, phụ huynh và giáo viên — Trung tâm tiếng Anh Mito English.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230F9D58'/%3E%3Cpath d='M50 30a10 10 0 100 20 10 10 0 000-20zm-20 45c0-8 9-13 20-13s20 5 20 13v5H30v-5z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+:root{
+  --pri:#0F9D58;--pri-dk:#0B7C46;--pri-lt:#E6F4EA;
+  --blue:#4285F4;--blue-dk:#1A73E8;--blue-lt:#E8F0FE;
+  --red:#EA4335;--red-lt:#FCE8E6;
+  --yellow:#FBBC04;--yellow-lt:#FEF7E0;
+  --bg:#f8fafc;--card:#fff;--txt:#1e293b;--txt2:#64748b;--bdr:#e2e8f0;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.04);
+  --sh2:0 4px 12px rgba(0,0,0,.1),0 12px 40px rgba(0,0,0,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+img{max-width:100%;display:block}
+
+/* HERO */
+.hero{position:relative;height:420px;background:linear-gradient(135deg,#0B7C46,#0F9D58 50%,#34A853);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1610484826917-0f101a7a86d2?w=1600&q=80') center/cover;opacity:.18}
+.hero-content{position:relative;z-index:2;color:#fff;padding:0 20px;max-width:780px}
+.hero .logo-box{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.15);backdrop-filter:blur(12px);padding:8px 16px 8px 8px;border-radius:50px;margin-bottom:18px;border:1px solid rgba(255,255,255,.25)}
+.hero .logo-icon{width:36px;height:36px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero .logo-icon svg{width:22px;height:22px}
+.hero .logo-text{font-weight:600;font-size:.92rem;letter-spacing:.3px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:700;margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,.3);line-height:1.2}
+.hero .sub{font-size:1.05rem;font-weight:300;opacity:.95;margin-bottom:20px}
+.hero .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rbadge{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 14px;border-radius:20px;font-size:.82rem;font-weight:500;border:1px solid rgba(255,255,255,.3)}
+
+/* INFO BAR */
+.info-bar{background:linear-gradient(90deg,#0B7C46,#0F9D58);color:#fff;text-align:center;padding:12px 20px;font-size:.88rem;font-weight:500}
+.info-bar strong{font-weight:700}
+
+/* PROGRESS BAR */
+.pbar{display:flex;justify-content:center;align-items:center;gap:0;padding:24px 20px 8px;flex-wrap:wrap}
+.pstep{display:flex;flex-direction:column;align-items:center;min-width:80px}
+.pdot{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.plbl{font-size:.72rem;margin-top:6px;font-weight:600;text-align:center;color:var(--txt2)}
+.pline{width:80px;height:3px;flex-shrink:0;margin-top:-21px;border-radius:3px}
+
+/* TAB NAV */
+.tab-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--bdr);display:flex;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.05);flex-wrap:wrap}
+.tab-btn{padding:14px 18px;border:none;background:none;font-family:inherit;font-size:.88rem;font-weight:500;color:var(--txt2);cursor:pointer;position:relative;transition:color .2s;display:flex;align-items:center;gap:6px}
+.tab-btn:hover{color:var(--pri)}
+.tab-btn.active{color:var(--pri);font-weight:600}
+.tab-btn.active::after{content:'';position:absolute;bottom:0;left:12px;right:12px;height:3px;background:var(--pri);border-radius:3px 3px 0 0}
+.tab-content{display:none}.tab-content.active{display:block}
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* SECTION */
+.sec{margin:36px 0}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--bdr)}
+.sec-num{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.3rem;flex-shrink:0}
+.sec-h h2{font-family:'Playfair Display',serif;font-size:1.45rem;line-height:1.3}
+.sec-h .tag{font-size:.82rem;color:var(--txt2);font-weight:400;margin-top:2px}
+.c-student .sec-num{background:linear-gradient(135deg,var(--blue),var(--blue-dk))}
+.c-teacher .sec-num{background:linear-gradient(135deg,var(--red),#C5221F)}
+.c-parent .sec-num{background:linear-gradient(135deg,var(--yellow),#F9A825);color:#1e293b}
+.c-general .sec-num{background:linear-gradient(135deg,var(--pri),var(--pri-dk))}
+
+/* STEP CARD */
+.steps{display:grid;gap:18px;margin-bottom:24px}
+.step{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s;display:grid;grid-template-columns:1fr 280px;gap:0}
+.step:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.step .step-body{padding:20px}
+.step .step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--pri-lt);color:var(--pri-dk);font-weight:700;font-size:.85rem;margin-right:10px;vertical-align:middle}
+.step h3{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;flex-wrap:wrap}
+.step p{font-size:.9rem;color:var(--txt2);margin-bottom:10px}
+.step ul,.step ol{font-size:.88rem;padding-left:22px;color:var(--txt)}
+.step li{margin-bottom:5px}
+.step .step-img{background:#f1f5f9;display:flex;align-items:center;justify-content:center;padding:14px;border-left:1px solid var(--bdr)}
+.step .step-img img{border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.step.no-img{grid-template-columns:1fr}
+@media(max-width:740px){.step{grid-template-columns:1fr}.step .step-img{border-left:none;border-top:1px solid var(--bdr)}}
+
+/* COLOR VARIANTS for step badges */
+.c-student .step .step-num{background:var(--blue-lt);color:var(--blue-dk)}
+.c-teacher .step .step-num{background:var(--red-lt);color:#C5221F}
+.c-parent .step .step-num{background:var(--yellow-lt);color:#7A5300}
+
+/* CALLOUT BOXES */
+.callout{border-radius:14px;padding:18px 20px;margin:18px 0;border-left:4px solid}
+.callout h4{font-size:.95rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.callout p,.callout ul{font-size:.88rem}
+.callout ul{padding-left:22px}
+.callout li{margin-bottom:4px}
+.cl-tip{background:var(--pri-lt);border-color:var(--pri);color:#0B5C36}
+.cl-warn{background:var(--yellow-lt);border-color:var(--yellow);color:#7A5300}
+.cl-info{background:var(--blue-lt);border-color:var(--blue);color:#174EA6}
+.cl-danger{background:var(--red-lt);border-color:var(--red);color:#A50E0E}
+
+/* FEATURE GRID */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0}
+.fcard{background:#fff;border-radius:14px;padding:18px;box-shadow:var(--sh);text-align:center}
+.fcard .ficon{width:54px;height:54px;border-radius:14px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:var(--pri-lt)}
+.fcard .ficon svg{width:30px;height:30px;color:var(--pri-dk)}
+.fcard h4{font-size:.95rem;margin-bottom:6px}
+.fcard p{font-size:.82rem;color:var(--txt2)}
+
+/* SUMMARY CARDS */
+.gcard{background:linear-gradient(135deg,#E6F4EA,#F0FDF4);border:1px solid #A7F3D0;border-radius:14px;padding:20px;margin:18px 0}
+.gcard h4{font-size:1rem;margin-bottom:10px;color:#0B5C36}
+.gcard .gline{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:.88rem}
+.gcard .gline dt{color:var(--txt2);font-weight:500}
+.gcard .gline dd{font-weight:600;margin:0}
+
+/* FAQ */
+.faq{background:#fff;border-radius:12px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+.faq summary{padding:16px 20px;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:background .15s}
+.faq summary:hover{background:#f8fafc}
+.faq summary::after{content:'+';font-size:1.5rem;color:var(--pri);font-weight:300;transition:transform .2s}
+.faq[open] summary::after{content:'−'}
+.faq[open] summary{border-bottom:1px solid var(--bdr);background:var(--pri-lt)}
+.faq .faq-body{padding:16px 20px;font-size:.9rem;color:var(--txt2);line-height:1.7}
+.faq .faq-body strong{color:var(--txt)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:24px 0}
+.contact-card{background:#fff;border-radius:14px;padding:20px;box-shadow:var(--sh);display:flex;align-items:flex-start;gap:14px}
+.contact-card .cicon{width:46px;height:46px;border-radius:12px;background:var(--pri-lt);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-card .cicon svg{width:26px;height:26px;color:var(--pri-dk)}
+.contact-card h4{font-size:.88rem;color:var(--txt2);margin-bottom:4px;font-weight:500}
+.contact-card p{font-size:.95rem;font-weight:600;color:var(--txt);word-break:break-word}
+.contact-card a{color:var(--pri-dk);text-decoration:none}
+.contact-card a:hover{text-decoration:underline}
+
+/* MOCKUP UI */
+.ui-mockup{width:100%;max-width:240px}
+.ui-bar{height:36px;background:#fff;border:1px solid #e2e8f0;border-radius:8px 8px 0 0;display:flex;align-items:center;padding:0 10px;gap:6px;font-size:.7rem;color:#64748b}
+.ui-bar .dots{display:flex;gap:4px}
+.ui-bar .dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+.ui-body{background:#fff;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 8px 8px;padding:12px;font-size:.7rem}
+
+/* PILL BADGES */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.pill-blue{background:var(--blue-lt);color:var(--blue-dk)}
+.pill-red{background:var(--red-lt);color:#A50E0E}
+.pill-yellow{background:var(--yellow-lt);color:#7A5300}
+.pill-green{background:var(--pri-lt);color:#0B5C36}
+
+/* INTRO HERO BLOCK */
+.intro-hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:24px 0}
+.intro-hero .ih-text h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:14px;color:var(--txt)}
+.intro-hero .ih-text p{font-size:.95rem;color:var(--txt2);margin-bottom:14px}
+.intro-hero img{border-radius:16px;box-shadow:var(--sh2)}
+@media(max-width:740px){.intro-hero{grid-template-columns:1fr}}
+
+/* DEVICE BLOCKS */
+.dev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0}
+.dev-card{background:#fff;border:2px solid var(--bdr);border-radius:14px;padding:16px;text-align:center}
+.dev-card .dv-emoji{font-size:2rem;margin-bottom:8px}
+.dev-card h5{font-size:.95rem;margin-bottom:6px}
+.dev-card p{font-size:.82rem;color:var(--txt2)}
+
+/* FOOTER */
+footer{background:#1e293b;color:#94a3b8;text-align:center;padding:28px 20px;margin-top:48px;font-size:.85rem}
+footer .ft-logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:10px;color:#fff;font-weight:600}
+footer .ft-logo svg{width:24px;height:24px}
+footer a{color:#a7f3d0;text-decoration:none}
+
+@media(max-width:640px){
+  .hero{height:340px}
+  .hero h1{font-size:1.5rem}
+  .tab-btn{padding:10px 12px;font-size:.82rem}
+  .pline{width:40px}
+  .gcard .gline{grid-template-columns:1fr}
+  .pstep{min-width:60px}
+}
+@media print{
+  .tab-nav,.hero{display:none}
+  .tab-content{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="logo-box">
+      <span class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="20" height="16" rx="2" fill="#0F9D58"/>
+          <circle cx="12" cy="10" r="2.5" fill="#fff"/>
+          <path d="M6 17c0-2.5 2.7-4 6-4s6 1.5 6 4v1H6v-1z" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="logo-text">Mito English × Google Classroom</span>
+    </div>
+    <h1>Hướng dẫn sử dụng Google Classroom</h1>
+    <p class="sub">Tài liệu chính thức dành cho Học viên, Phụ huynh và Giáo viên</p>
+    <div class="badges">
+      <span class="rbadge">Học viên</span>
+      <span class="rbadge">Phụ huynh</span>
+      <span class="rbadge">Giáo viên</span>
+    </div>
+  </div>
+</header>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  Trung tâm tiếng Anh <strong>Mito English</strong> &nbsp;|&nbsp; Cập nhật: <strong>05/2026</strong> &nbsp;|&nbsp; Hỗ trợ học tập trực tuyến mọi lúc, mọi nơi
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="container">
+  <div class="pbar">
+    <div class="pstep"><div class="pdot" style="background:var(--blue)">1</div><span class="plbl">Cài đặt</span></div>
+    <div class="pline" style="background:linear-gradient(90deg,var(--blue),var(--pri))"></div>
+    <div class="pstep"><div class="pdot" style="background:var(--pri)">2</div><span class="plbl">Tham gia lớp</span></div>
+    <div class="pline" style="background:linear-gradient(90deg,var(--pri),var(--yellow))"></div>
+    <div class="pstep"><div class="pdot" style="background:var(--yellow);color:#1e293b">3</div><span class="plbl">Học & Nộp bài</span></div>
+    <div class="pline" style="background:linear-gradient(90deg,var(--yellow),var(--red))"></div>
+    <div class="pstep"><div class="pdot" style="background:var(--red)">4</div><span class="plbl">Theo dõi tiến độ</span></div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('overview',this)">Tổng quan</button>
+  <button class="tab-btn" onclick="switchTab('student',this)">Học viên &amp; Phụ huynh</button>
+  <button class="tab-btn" onclick="switchTab('teacher',this)">Giáo viên</button>
+  <button class="tab-btn" onclick="switchTab('faq',this)">Câu hỏi thường gặp</button>
+  <button class="tab-btn" onclick="switchTab('contact',this)">Liên hệ</button>
+</nav>
+
+<!-- ============ TAB 1: TỔNG QUAN ============ -->
+<div id="tab-overview" class="tab-content active"><div class="container">
+
+  <div class="intro-hero">
+    <div class="ih-text">
+      <h2>Google Classroom là gì?</h2>
+      <p>Google Classroom là nền tảng học tập trực tuyến <strong>miễn phí</strong> của Google, được Mito English sử dụng làm lớp học ảo. Tại đây giáo viên giao bài, học viên nộp bài và phụ huynh theo dõi tiến độ — tất cả trên một nơi duy nhất.</p>
+      <p>Hoạt động mượt mà trên <strong>máy tính, điện thoại và máy tính bảng</strong>, đồng bộ tức thì với Gmail, Google Drive, Google Meet và Google Calendar.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=800&q=80" alt="Học sinh học online" loading="lazy">
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin:32px 0 16px">Vì sao Mito English chọn Google Classroom?</h3>
+  <div class="fgrid">
+    <div class="fcard">
+      <div class="ficon" style="background:var(--blue-lt)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--blue-dk)"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h4>Tập trung 1 nơi</h4>
+      <p>Bài giảng, bài tập, điểm, lịch học đều ở chung một chỗ — không lạc trôi qua Zalo, email.</p>
+    </div>
+    <div class="fcard">
+      <div class="ficon" style="background:var(--red-lt)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#C5221F"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <h4>Tương tác tức thì</h4>
+      <p>Học viên gửi câu hỏi riêng tư cho giáo viên, nhận phản hồi nhanh ngay trong bài tập.</p>
+    </div>
+    <div class="fcard">
+      <div class="ficon" style="background:var(--yellow-lt)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#7A5300"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h4>Tự động chấm</h4>
+      <p>Quiz trắc nghiệm tự chấm điểm và thống kê kết quả — tiết kiệm thời gian cho cả hai bên.</p>
+    </div>
+    <div class="fcard">
+      <div class="ficon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h4>Phụ huynh đồng hành</h4>
+      <p>Email tóm tắt hàng tuần gửi tự động cho phụ huynh — biết con học gì, làm bài đến đâu.</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin:32px 0 16px">Bạn cần chuẩn bị gì?</h3>
+  <div class="dev-grid">
+    <div class="dev-card" style="border-color:var(--blue)">
+      <div class="dv-emoji">💻</div>
+      <h5>Máy tính / Laptop</h5>
+      <p>Chrome, Edge hoặc Safari. Truy cập <strong>classroom.google.com</strong></p>
+    </div>
+    <div class="dev-card" style="border-color:var(--pri)">
+      <div class="dv-emoji">📱</div>
+      <h5>Điện thoại / Tablet</h5>
+      <p>Tải app <strong>Google Classroom</strong> trên Play Store (Android) hoặc App Store (iOS)</p>
+    </div>
+    <div class="dev-card" style="border-color:var(--yellow)">
+      <div class="dv-emoji">📧</div>
+      <h5>Tài khoản Google</h5>
+      <p>Email Gmail cá nhân (@gmail.com) hoặc email do Mito English cấp</p>
+    </div>
+    <div class="dev-card" style="border-color:var(--red)">
+      <div class="dv-emoji">🌐</div>
+      <h5>Internet ổn định</h5>
+      <p>Wifi hoặc 4G — tối thiểu 2 Mbps để xem video bài giảng</p>
+    </div>
+  </div>
+
+  <div class="callout cl-info">
+    <h4>Lưu ý quan trọng</h4>
+    <ul>
+      <li>Mỗi học viên chỉ dùng <strong>1 tài khoản Google duy nhất</strong> trong suốt khóa học.</li>
+      <li>Tài khoản phải khai đúng <strong>họ tên thật</strong> để giáo viên nhận diện khi chấm bài.</li>
+      <li>Nếu chưa có Gmail, phụ huynh có thể tạo miễn phí tại <a href="https://accounts.google.com/signup" target="_blank" rel="noopener" style="color:var(--blue-dk);font-weight:600">accounts.google.com/signup</a></li>
+    </ul>
+  </div>
+
+</div></div>
+
+<!-- ============ TAB 2: HỌC VIÊN & PHỤ HUYNH ============ -->
+<div id="tab-student" class="tab-content"><div class="container">
+
+  <!-- PHẦN A: BẮT ĐẦU -->
+  <section class="sec c-student">
+    <div class="sec-h">
+      <div class="sec-num">A</div>
+      <div><h2>Bắt đầu — Cài đặt &amp; Đăng nhập</h2><span class="tag">Dành cho Học viên</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Cài đặt app Google Classroom</h3>
+          <p>Mở cửa hàng ứng dụng và tìm <strong>"Google Classroom"</strong>:</p>
+          <ul>
+            <li><strong>Android</strong>: <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.classroom" target="_blank" rel="noopener" style="color:var(--blue-dk)">Tải trên Google Play</a></li>
+            <li><strong>iPhone / iPad</strong>: <a href="https://apps.apple.com/app/google-classroom/id924620788" target="_blank" rel="noopener" style="color:var(--blue-dk)">Tải trên App Store</a></li>
+            <li><strong>Máy tính</strong>: Không cần cài app, truy cập trực tiếp <a href="https://classroom.google.com" target="_blank" rel="noopener" style="color:var(--blue-dk)">classroom.google.com</a></li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://lh3.googleusercontent.com/aah4ngmkVjbo6_BPVQiCgGfNFDqJfA28FmuM5JG-LXgN7y4nQ4UqxN5fmlA2_6Eo9SD8=w240-h480-rw" alt="App Google Classroom" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,&lt;svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'&gt;&lt;rect width=\'200\' height=\'200\' rx=\'40\' fill=\'%230F9D58\'/&gt;&lt;circle cx=\'100\' cy=\'80\' r=\'18\' fill=\'%23fff\'/&gt;&lt;path d=\'M65 145c0-15 16-25 35-25s35 10 35 25v10H65z\' fill=\'%23fff\'/&gt;&lt;/svg&gt;'">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Đăng nhập bằng tài khoản Google</h3>
+          <p>Mở app hoặc trang web, nhấn <strong>"Bắt đầu"</strong> rồi chọn tài khoản Gmail của bạn:</p>
+          <ol>
+            <li>Nhập địa chỉ Gmail đầy đủ (ví dụ: <em>nguyenvana@gmail.com</em>)</li>
+            <li>Nhập mật khẩu Gmail</li>
+            <li>Nếu được hỏi, chọn vai trò <span class="pill pill-blue">Tôi là học viên</span></li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?w=400&q=80" alt="Đăng nhập Google" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Bật thông báo (rất quan trọng)</h3>
+          <p>Để không bỏ lỡ bài tập và thông báo của giáo viên:</p>
+          <ul>
+            <li><strong>Trên app</strong>: Menu (☰) → <em>Cài đặt</em> → <em>Thông báo</em> → Bật tất cả</li>
+            <li><strong>Trên web</strong>: Biểu tượng bánh răng góc trên phải → bật <em>Email notifications</em></li>
+          </ul>
+          <div class="callout cl-tip" style="margin-top:12px">
+            <p><strong>Mẹo:</strong> Bật thêm thông báo qua Gmail để nhận được cả khi không mở app.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80" alt="Bật thông báo" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN B: THAM GIA LỚP -->
+  <section class="sec c-student">
+    <div class="sec-h">
+      <div class="sec-num">B</div>
+      <div><h2>Tham gia lớp học của Mito English</h2><span class="tag">2 cách phổ biến nhất</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Cách 1 — Tham gia bằng mã lớp (Class code)</h3>
+          <p>Giáo viên Mito English sẽ gửi cho bạn một <strong>mã 6-7 ký tự</strong> (ví dụ: <code style="background:#f1f5f9;padding:2px 8px;border-radius:4px">abc1234</code>).</p>
+          <ol>
+            <li>Vào Google Classroom, nhấn nút <strong>"+"</strong> ở góc trên phải</li>
+            <li>Chọn <strong>"Tham gia lớp học"</strong> (Join class)</li>
+            <li>Nhập mã lớp giáo viên cấp → nhấn <strong>"Tham gia"</strong></li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=400&q=80" alt="Nhập mã lớp" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Cách 2 — Chấp nhận lời mời qua email</h3>
+          <p>Giáo viên gửi link mời vào email của bạn. Mở Gmail, tìm thư có tiêu đề <strong>"Class invitation from..."</strong>:</p>
+          <ol>
+            <li>Mở email mời</li>
+            <li>Nhấn nút <strong>"Tham gia"</strong> (Join) màu xanh</li>
+            <li>Tự động chuyển vào lớp học</li>
+          </ol>
+          <div class="callout cl-warn" style="margin-top:12px">
+            <p><strong>Lưu ý:</strong> Link mời chỉ hoạt động với email được giáo viên gửi đến — không chuyển tiếp cho người khác.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="Email mời" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="callout cl-tip">
+      <h4>Sau khi tham gia, bạn sẽ thấy 4 mục chính trong lớp:</h4>
+      <ul>
+        <li><strong>Bảng tin (Stream)</strong> — Thông báo, bài đăng từ giáo viên và các bạn</li>
+        <li><strong>Bài tập trên lớp (Classwork)</strong> — Toàn bộ bài giảng, bài tập, quiz</li>
+        <li><strong>Mọi người (People)</strong> — Danh sách giáo viên + các bạn cùng lớp</li>
+        <li><strong>Điểm (Grades)</strong> — Điểm số bài tập đã nộp</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PHẦN C: HỌC VÀ NỘP BÀI -->
+  <section class="sec c-student">
+    <div class="sec-h">
+      <div class="sec-num">C</div>
+      <div><h2>Học bài &amp; Nộp bài tập</h2><span class="tag">Quy trình cốt lõi mỗi tuần</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Xem bài tập trong mục Classwork</h3>
+          <p>Vào tab <strong>Bài tập trên lớp (Classwork)</strong> để thấy tất cả bài. Mỗi bài có 1 trong 4 nhãn:</p>
+          <ul>
+            <li><span class="pill pill-blue">Bài tập</span> Assignment — Làm bài và nộp file/text</li>
+            <li><span class="pill pill-red">Trắc nghiệm</span> Quiz — Làm bài kiểm tra trên Google Forms</li>
+            <li><span class="pill pill-yellow">Câu hỏi</span> Question — Trả lời câu hỏi ngắn</li>
+            <li><span class="pill pill-green">Tài liệu</span> Material — Tài liệu đọc thêm, không cần nộp</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" alt="Xem bài tập" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Mở chi tiết bài tập</h3>
+          <p>Nhấn vào tên bài tập → nhấn <strong>"Xem bài tập"</strong> (View assignment). Bạn sẽ thấy:</p>
+          <ul>
+            <li>Đề bài và hướng dẫn từ giáo viên</li>
+            <li>Tài liệu đính kèm (PDF, video, Google Docs…)</li>
+            <li>Hạn nộp bài (Due date)</li>
+            <li>Số điểm tối đa</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" alt="Chi tiết bài tập" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Làm bài và đính kèm</h3>
+          <p>Ở bên phải bài tập, có ô <strong>"Bài tập của bạn"</strong> (Your work). Nhấn <strong>"+ Thêm hoặc tạo"</strong>:</p>
+          <ul>
+            <li><strong>Google Docs / Slides / Sheets</strong> — Tạo bài mới trực tiếp</li>
+            <li><strong>Tệp (Upload)</strong> — Tải file Word, PDF, ảnh từ máy lên</li>
+            <li><strong>Liên kết</strong> — Dán link YouTube, link web</li>
+            <li><strong>Google Drive</strong> — Chọn file từ Drive đã có</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80" alt="Đính kèm file" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">4</span>Nộp bài (Turn in)</h3>
+          <p>Sau khi đã đính kèm xong, nhấn nút <strong>"Nộp"</strong> (Turn in) màu xanh lá. Trạng thái bài sẽ chuyển từ <em>"Đã giao"</em> sang <strong>"Đã nộp"</strong>.</p>
+          <div class="callout cl-info" style="margin-top:12px">
+            <p><strong>Nộp đúng hạn:</strong> Hệ thống ghi nhận thời gian nộp chính xác đến giây. Nộp sau hạn sẽ bị đánh dấu <span class="pill pill-red">Trễ</span> — giáo viên có thể trừ điểm.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="Nộp bài" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">5</span>Hủy nộp để sửa bài (Unsubmit)</h3>
+          <p>Nếu đã nộp nhưng cần sửa, mở lại bài tập → nhấn <strong>"Hủy nộp"</strong> (Unsubmit). Sửa xong nhớ <strong>nộp lại</strong>.</p>
+          <div class="callout cl-warn" style="margin-top:12px">
+            <p><strong>Chú ý:</strong> Bài sửa sau hạn vẫn bị tính là trễ. Hủy nộp nhiều lần có thể ảnh hưởng đến điểm chuyên cần.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&q=80" alt="Hủy nộp" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">6</span>Làm bài Quiz trắc nghiệm</h3>
+          <p>Bài Quiz mở ra dưới dạng <strong>Google Forms</strong>:</p>
+          <ol>
+            <li>Đọc kỹ câu hỏi, chọn đáp án hoặc nhập câu trả lời</li>
+            <li>Nhấn <strong>"Gửi"</strong> (Submit) ở cuối Form</li>
+            <li>Quay lại Classroom → bài sẽ tự đánh dấu "Đã nộp"</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=400&q=80" alt="Làm Quiz" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN D: THEO DÕI TIẾN ĐỘ -->
+  <section class="sec c-student">
+    <div class="sec-h">
+      <div class="sec-num">D</div>
+      <div><h2>Theo dõi điểm &amp; Trao đổi với giáo viên</h2><span class="tag">Sau khi nộp bài</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Xem danh sách việc cần làm</h3>
+          <p>Mở app/web → menu <strong>"Việc cần làm"</strong> (To-do). Tại đây gom toàn bộ bài tập từ tất cả lớp:</p>
+          <ul>
+            <li><strong>Đã giao</strong> — Bài chưa làm</li>
+            <li><strong>Sắp hết hạn</strong> — Bài đến hạn trong vài ngày tới</li>
+            <li><strong>Trễ hạn</strong> — Bài chưa nộp dù đã quá hạn</li>
+            <li><strong>Đã hoàn thành</strong> — Bài đã nộp xong</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80" alt="To-do list" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Xem điểm và nhận xét</h3>
+          <p>Sau khi giáo viên chấm bài, bạn sẽ nhận được email thông báo. Xem chi tiết:</p>
+          <ol>
+            <li>Vào lớp → tab <strong>"Điểm"</strong> (Grades) — bảng tổng quan tất cả điểm</li>
+            <li>Hoặc mở từng bài để xem điểm + nhận xét chi tiết của giáo viên</li>
+            <li>Đọc kỹ nhận xét trong từng dòng (Google Docs sẽ có comment bên lề)</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="Xem điểm" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Trao đổi riêng tư với giáo viên</h3>
+          <p>Mỗi bài tập có ô <strong>"Nhận xét riêng tư"</strong> (Private comments) — chỉ giáo viên và bạn thấy được:</p>
+          <ul>
+            <li>Hỏi giáo viên khi không hiểu đề</li>
+            <li>Giải thích thêm về bài làm</li>
+            <li>Xin nộp trễ vì lý do đặc biệt</li>
+          </ul>
+          <div class="callout cl-tip" style="margin-top:12px">
+            <p>Khác với <strong>"Nhận xét lớp"</strong> (Class comments) hiển thị cho cả lớp xem, <em>Nhận xét riêng tư</em> chỉ là cuộc trò chuyện giữa bạn và giáo viên.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80" alt="Comment riêng tư" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN E: PHỤ HUYNH -->
+  <section class="sec c-parent">
+    <div class="sec-h">
+      <div class="sec-num">E</div>
+      <div><h2>Hướng dẫn dành cho Phụ huynh</h2><span class="tag">Đồng hành cùng con</span></div>
+    </div>
+
+    <div class="callout cl-info">
+      <h4>Phụ huynh có thể tham gia Classroom theo 2 cách:</h4>
+      <ul>
+        <li><strong>Cách 1 (khuyến nghị)</strong> — Nhận email tóm tắt hàng tuần qua Guardian Summaries</li>
+        <li><strong>Cách 2</strong> — Dùng chung tài khoản với con (chỉ nên xem, không thao tác)</li>
+      </ul>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Đăng ký nhận email tóm tắt (Guardian Summary)</h3>
+          <p>Đây là cách <strong>chính thức và tốt nhất</strong> để phụ huynh theo dõi:</p>
+          <ol>
+            <li>Liên hệ giáo viên hoặc Mito English, cung cấp email của bạn</li>
+            <li>Giáo viên gửi lời mời "Trở thành phụ huynh"</li>
+            <li>Mở email mời → nhấn <strong>"Chấp nhận"</strong></li>
+            <li>Chọn tần suất: <em>Hàng ngày</em> hoặc <em>Hàng tuần</em></li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&q=80" alt="Email phụ huynh" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Nội dung email tóm tắt</h3>
+          <p>Mỗi email phụ huynh sẽ thấy:</p>
+          <ul>
+            <li><strong>Bài tập sắp đến hạn</strong> — Bài con cần làm trong tuần</li>
+            <li><strong>Bài tập trễ hạn</strong> — Bài con chưa nộp dù quá hạn</li>
+            <li><strong>Hoạt động mới</strong> — Bài giảng, thông báo từ giáo viên</li>
+          </ul>
+          <div class="callout cl-warn" style="margin-top:12px">
+            <p><strong>Lưu ý:</strong> Email tóm tắt <em>không hiện điểm cụ thể</em> — để xem điểm, phụ huynh cần dùng chung tài khoản với con và mở mục Grades.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=400&q=80" alt="Đọc email" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Đồng hành cùng con học hiệu quả</h3>
+          <ul>
+            <li>Kiểm tra cùng con danh sách <strong>"Việc cần làm"</strong> mỗi cuối tuần</li>
+            <li>Hỏi con về <strong>nhận xét của giáo viên</strong> trong bài làm</li>
+            <li>Khuyến khích con <strong>chủ động hỏi giáo viên</strong> khi không hiểu</li>
+            <li>Liên hệ Mito English nếu thấy con bỏ bài liên tục</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=80" alt="Học cùng con" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div></div>
+
+<!-- ============ TAB 3: GIÁO VIÊN ============ -->
+<div id="tab-teacher" class="tab-content"><div class="container">
+
+  <div class="callout cl-info" style="margin-top:24px">
+    <h4>Hướng dẫn này dành cho giáo viên Mito English</h4>
+    <p>Toàn bộ thao tác trên web tại <a href="https://classroom.google.com" target="_blank" rel="noopener" style="color:var(--blue-dk);font-weight:600">classroom.google.com</a>. App điện thoại có một số chức năng giới hạn hơn — khuyến nghị giáo viên dùng máy tính để chấm bài và soạn bài.</p>
+  </div>
+
+  <!-- PHẦN A: TẠO LỚP -->
+  <section class="sec c-teacher">
+    <div class="sec-h">
+      <div class="sec-num">A</div>
+      <div><h2>Tạo &amp; Thiết lập lớp học</h2><span class="tag">Bước đầu mỗi khóa</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Tạo lớp học mới</h3>
+          <ol>
+            <li>Truy cập <strong>classroom.google.com</strong> → đăng nhập bằng tài khoản giáo viên</li>
+            <li>Nhấn nút <strong>"+"</strong> góc trên phải → chọn <strong>"Tạo lớp học"</strong></li>
+            <li>Điền thông tin: <em>Tên lớp</em> (vd: "IELTS 6.5 - Lớp A1"), <em>Phần</em>, <em>Môn học</em>, <em>Phòng học</em></li>
+            <li>Nhấn <strong>"Tạo"</strong></li>
+          </ol>
+          <div class="callout cl-tip" style="margin-top:12px">
+            <p><strong>Quy ước Mito English:</strong> Tên lớp theo format <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px">[Khóa] - [Cấp độ] - [Mã lớp]</code> ví dụ: <em>"Spring 2026 - IELTS 6.5 - A1"</em></p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=80" alt="Tạo lớp mới" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Tùy chỉnh giao diện lớp</h3>
+          <p>Vào lớp → nhấn <strong>"Chọn chủ đề"</strong> hoặc <strong>"Tải ảnh lên"</strong> ở banner:</p>
+          <ul>
+            <li>Chọn ảnh nền từ thư viện Google</li>
+            <li>Hoặc tải ảnh logo Mito English (khuyến nghị 800×200 px)</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=400&q=80" alt="Banner lớp" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Tạo Topic (Chủ đề) để phân loại</h3>
+          <p>Topic giúp tổ chức bài tập theo tuần / kỹ năng:</p>
+          <ol>
+            <li>Vào tab <strong>Bài tập trên lớp</strong> → nhấn <strong>"+ Tạo"</strong> → <em>Chủ đề</em></li>
+            <li>Đặt tên (vd: "Tuần 1 - Listening", "Vocabulary", "Homework")</li>
+            <li>Khi tạo bài mới, gán bài vào Topic tương ứng</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?w=400&q=80" alt="Tạo topic" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN B: MỜI HỌC VIÊN -->
+  <section class="sec c-teacher">
+    <div class="sec-h">
+      <div class="sec-num">B</div>
+      <div><h2>Mời học viên &amp; Phụ huynh</h2><span class="tag">Đưa lớp vào hoạt động</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Lấy mã lớp (Class code)</h3>
+          <p>Mỗi lớp có một mã ngẫu nhiên 6-7 ký tự:</p>
+          <ol>
+            <li>Trong lớp, mã hiển thị ngay dưới tên lớp (vd: <code style="background:#f1f5f9;padding:2px 8px;border-radius:4px">abc1234</code>)</li>
+            <li>Nhấn vào mã để <strong>phóng to</strong> — chiếu lên máy chiếu cho cả lớp</li>
+            <li>Hoặc vào <strong>Cài đặt</strong> (bánh răng) → mục <em>Cài đặt lớp học chung</em> → <em>Mã lớp</em></li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80" alt="Mã lớp" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Gửi link mời trực tiếp</h3>
+          <p>Trong tab <strong>Mọi người</strong> → nhấn biểu tượng người dùng <strong>"+"</strong> bên cạnh "Học viên":</p>
+          <ul>
+            <li>Nhập email từng học viên — Classroom tự gửi email mời</li>
+            <li>Hoặc nhấn <strong>"Sao chép liên kết mời"</strong> → gửi qua Zalo/Email</li>
+          </ul>
+          <div class="callout cl-tip" style="margin-top:12px">
+            <p><strong>Mẹo:</strong> Mời hàng loạt — dán nhiều email cách nhau bằng dấu phẩy, hệ thống tự tách.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="Mời học viên" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Thêm phụ huynh (Guardian)</h3>
+          <p>Tính năng này yêu cầu tài khoản Google Workspace for Education của Mito. Nếu đã có, làm như sau:</p>
+          <ol>
+            <li>Vào tab <strong>Mọi người</strong> → bên cạnh tên học viên có nút <em>"Mời phụ huynh"</em></li>
+            <li>Nhập email phụ huynh → nhấn <strong>"Mời"</strong></li>
+            <li>Phụ huynh nhận email → nhấn <strong>"Chấp nhận"</strong> → chọn tần suất nhận tóm tắt</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=400&q=80" alt="Mời phụ huynh" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">4</span>Reset mã lớp nếu cần</h3>
+          <p>Nếu mã bị lộ ra ngoài (người lạ vào lớp), reset ngay:</p>
+          <ol>
+            <li>Vào <strong>Cài đặt</strong> lớp → mục <em>Mã lớp</em></li>
+            <li>Nhấn icon <strong>"⋮"</strong> → chọn <em>Đặt lại</em></li>
+            <li>Gửi mã mới cho học viên — học viên cũ vẫn ở trong lớp</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80" alt="Reset mã" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN C: TẠO NỘI DUNG HỌC -->
+  <section class="sec c-teacher">
+    <div class="sec-h">
+      <div class="sec-num">C</div>
+      <div><h2>Soạn bài giảng &amp; Bài tập</h2><span class="tag">5 loại nội dung Classroom hỗ trợ</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Đăng tài liệu — Material</h3>
+          <p>Dùng cho slide bài giảng, video tham khảo, file đọc thêm <em>(học viên không cần nộp)</em>:</p>
+          <ol>
+            <li>Tab <strong>Bài tập trên lớp</strong> → <strong>+ Tạo</strong> → <em>Tài liệu</em></li>
+            <li>Đặt tiêu đề, mô tả</li>
+            <li>Đính kèm: Google Drive, YouTube, Link, File</li>
+            <li>Chọn Topic + lớp → <strong>Đăng</strong> (hoặc Lưu nháp / Lên lịch)</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80" alt="Tạo material" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Tạo Assignment — Bài tập có nộp</h3>
+          <ol>
+            <li><strong>+ Tạo</strong> → <em>Bài tập</em></li>
+            <li>Nhập đề, đính kèm tài liệu (nếu cần)</li>
+            <li>Cài đặt bên phải:
+              <ul style="margin-top:6px">
+                <li><strong>Điểm</strong> — Mặc định 100, đổi nếu cần</li>
+                <li><strong>Hạn nộp</strong> — Ngày + giờ chính xác</li>
+                <li><strong>Chủ đề</strong> — Gán vào Topic</li>
+                <li><strong>Tệp đính kèm cho học viên</strong>: <em>Học viên xem</em> / <em>Học viên chỉnh sửa</em> / <em>Tạo bản sao cho mỗi học viên</em></li>
+              </ul>
+            </li>
+            <li><strong>Giao bài</strong> (Assign) hoặc <strong>Lên lịch</strong> (Schedule)</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="Tạo assignment" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Tạo Quiz — Trắc nghiệm tự chấm</h3>
+          <p>Quiz là Assignment kết hợp với <strong>Google Forms</strong> — tự động chấm điểm và thống kê:</p>
+          <ol>
+            <li><strong>+ Tạo</strong> → <em>Bài tập trắc nghiệm</em></li>
+            <li>Form trắc nghiệm tự tạo sẵn, nhấn vào để soạn câu hỏi</li>
+            <li>Mỗi câu hỏi, nhấn <strong>"Đáp án"</strong> → chọn đáp án đúng + điểm</li>
+            <li>Lưu Form, quay lại Classroom → cài đặt như Assignment</li>
+            <li>Giao bài</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1606326608690-4e0281b1e588?w=400&q=80" alt="Tạo quiz" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">4</span>Đặt Câu hỏi — Question</h3>
+          <p>Dùng cho thảo luận nhanh, câu hỏi ngắn:</p>
+          <ul>
+            <li><strong>Trắc nghiệm</strong> — Chọn 1 đáp án</li>
+            <li><strong>Tự luận ngắn</strong> — Nhập câu trả lời text</li>
+            <li>Tùy chọn: học viên có thể <em>thấy câu trả lời của bạn cùng lớp không?</em></li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" alt="Question" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">5</span>Tái sử dụng bài cũ (Reuse post)</h3>
+          <p>Khi mở lớp mới cho khóa sau, không cần soạn lại từ đầu:</p>
+          <ol>
+            <li><strong>+ Tạo</strong> → <em>Tái sử dụng bài đăng</em></li>
+            <li>Chọn lớp cũ → chọn bài muốn copy</li>
+            <li>Tích <em>"Tạo bản sao mới của tất cả tệp đính kèm"</em></li>
+            <li>Sửa lại hạn nộp → đăng</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" alt="Reuse post" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">6</span>Lên lịch đăng bài tự động</h3>
+          <p>Soạn bài cuối tuần, đặt lịch tự đăng vào Thứ Hai:</p>
+          <ol>
+            <li>Soạn xong bài, thay vì nhấn "Giao bài"</li>
+            <li>Nhấn mũi tên cạnh nút → chọn <strong>"Lên lịch"</strong></li>
+            <li>Chọn ngày + giờ đăng</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=400&q=80" alt="Schedule" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN D: CHẤM BÀI -->
+  <section class="sec c-teacher">
+    <div class="sec-h">
+      <div class="sec-num">D</div>
+      <div><h2>Chấm bài &amp; Trả điểm</h2><span class="tag">Quan trọng nhất với Mito English</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Xem danh sách bài đã nộp</h3>
+          <ol>
+            <li>Mở lớp → tab <strong>Bài tập trên lớp</strong> → nhấn bài cần chấm</li>
+            <li>Nhấn <strong>"Xem bài tập"</strong> → mở giao diện chấm</li>
+            <li>Bên trái: 3 nhóm <em>Đã giao</em>, <em>Đã nộp</em>, <em>Trễ hạn</em></li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" alt="Danh sách bài" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Mở bài học viên và chấm</h3>
+          <p>Nhấn vào file học viên nộp → mở bằng Google Docs/Slides:</p>
+          <ul>
+            <li><strong>Nhận xét trong văn bản</strong> — Bôi đen → nhấn icon comment</li>
+            <li><strong>Comment tổng quát</strong> — Bên phải, ô "Nhận xét riêng tư"</li>
+            <li><strong>Suggest mode</strong> — Sửa trực tiếp dạng đề xuất (học viên thấy được)</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&q=80" alt="Chấm bài" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Nhập điểm</h3>
+          <ol>
+            <li>Bên phải khung chấm, ô <strong>"Điểm"</strong> — nhập số (vd: 85/100)</li>
+            <li>Có thể để trống và quay lại sau</li>
+            <li>Học viên <strong>chưa thấy điểm</strong> cho đến khi nhấn "Trả lại"</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1554224155-1696413565d3?w=400&q=80" alt="Nhập điểm" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">4</span>Trả bài (Return) — Quan trọng!</h3>
+          <p>Học viên <strong>chỉ thấy điểm sau khi giáo viên "Trả bài"</strong>:</p>
+          <ol>
+            <li>Tích chọn 1 hoặc nhiều học viên đã chấm xong</li>
+            <li>Nhấn nút <strong>"Trả lại"</strong> (Return) màu xanh góc trên phải</li>
+            <li>Bật tùy chọn <em>"Gửi email cho học viên"</em> nếu muốn</li>
+            <li>Học viên nhận thông báo + thấy điểm trong tab Grades</li>
+          </ol>
+          <div class="callout cl-danger" style="margin-top:12px">
+            <p><strong>Lỗi thường gặp:</strong> Giáo viên chấm xong nhưng quên "Trả lại" → học viên không thấy điểm. Luôn kiểm tra cột trạng thái phải hiển thị <em>"Đã trả lại"</em>.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&q=80" alt="Trả bài" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">5</span>Dùng Rubric (Thang điểm) để chấm nhanh</h3>
+          <p>Rubric đặc biệt hữu ích cho speaking/writing:</p>
+          <ol>
+            <li>Khi tạo Assignment → mục <strong>"Thang điểm"</strong> → <em>+ Rubric</em></li>
+            <li>Tạo các tiêu chí: <em>Pronunciation, Grammar, Vocabulary, Fluency</em>…</li>
+            <li>Mỗi tiêu chí có nhiều mức điểm + mô tả</li>
+            <li>Khi chấm, chỉ cần nhấn vào mức điểm — tổng tự cộng</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="Rubric" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN E: QUẢN LÝ -->
+  <section class="sec c-teacher">
+    <div class="sec-h">
+      <div class="sec-num">E</div>
+      <div><h2>Quản lý lớp dài hạn</h2><span class="tag">Cuối kỳ, kết thúc khóa</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">1</span>Xem Gradebook (Sổ điểm)</h3>
+          <ol>
+            <li>Trong lớp → tab <strong>"Điểm"</strong> (Grades)</li>
+            <li>Bảng tổng quan toàn bộ điểm theo từng học viên × từng bài</li>
+            <li>Nhấn vào cell điểm để chỉnh sửa trực tiếp</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=400&q=80" alt="Gradebook" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">2</span>Xuất điểm ra Google Sheets / Excel</h3>
+          <ol>
+            <li>Tab <strong>Điểm</strong> → biểu tượng <strong>⚙️</strong> → <em>Sao chép tất cả điểm vào Google Trang tính</em></li>
+            <li>Hoặc <em>Tải xuống tất cả điểm dưới dạng CSV</em> (mở bằng Excel)</li>
+            <li>Gửi báo cáo cho Mito English / phụ huynh khi kết thúc khóa</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&q=80" alt="Export grade" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">3</span>Lưu trữ lớp (Archive) khi hết khóa</h3>
+          <p>Khi khóa kết thúc, không xóa lớp — hãy <strong>lưu trữ</strong>:</p>
+          <ol>
+            <li>Trang chủ Classroom → biểu tượng <strong>"⋮"</strong> trên thẻ lớp</li>
+            <li>Chọn <em>Lưu trữ</em> (Archive)</li>
+            <li>Lớp bị khóa, không sửa được nhưng dữ liệu vẫn nguyên — có thể mở lại khi cần</li>
+          </ol>
+          <div class="callout cl-warn" style="margin-top:12px">
+            <p><strong>Không nên xóa:</strong> Mito English cần lưu trữ tối thiểu 2 năm để đối chiếu khi học viên yêu cầu bảng điểm.</p>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=400&q=80" alt="Archive" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-body">
+          <h3><span class="step-num">4</span>Thêm giáo viên phụ / Trợ giảng</h3>
+          <ol>
+            <li>Tab <strong>Mọi người</strong> → biểu tượng "+" cạnh "Giáo viên"</li>
+            <li>Nhập email trợ giảng → gửi mời</li>
+            <li>Trợ giảng có cùng quyền với giáo viên chính (chấm bài, đăng bài)</li>
+            <li><strong>Không thể</strong> xóa lớp hoặc xóa giáo viên chính</li>
+          </ol>
+        </div>
+        <div class="step-img">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80" alt="Co-teacher" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="callout cl-tip">
+    <h4>Bộ phím tắt hữu ích trên web (Windows / Mac)</h4>
+    <ul>
+      <li><strong>Ctrl/Cmd + Alt + N</strong> — Tạo bài đăng mới</li>
+      <li><strong>Esc</strong> — Đóng cửa sổ chấm bài</li>
+      <li><strong>Mũi tên ←/→</strong> — Chuyển giữa các học viên khi chấm</li>
+      <li><strong>Ctrl/Cmd + Enter</strong> — Gửi nhận xét nhanh</li>
+    </ul>
+  </div>
+
+</div></div>
+
+<!-- ============ TAB 4: FAQ ============ -->
+<div id="tab-faq" class="tab-content"><div class="container">
+
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin:32px 0 8px;text-align:center">Câu hỏi thường gặp</h2>
+  <p style="text-align:center;color:var(--txt2);margin-bottom:24px;font-size:.95rem">Tổng hợp những vấn đề Mito English nhận được nhiều nhất</p>
+
+  <h3 style="font-size:1.1rem;margin:24px 0 12px;color:var(--blue-dk)">Cho Học viên &amp; Phụ huynh</h3>
+
+  <details class="faq">
+    <summary>Quên mật khẩu Gmail thì làm sao?</summary>
+    <div class="faq-body">Vào <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">accounts.google.com/signin/recovery</a> → nhập email → làm theo hướng dẫn (xác thực qua số điện thoại hoặc email khôi phục). Nếu không khôi phục được, liên hệ Mito English để được cấp tài khoản mới.</div>
+  </details>
+
+  <details class="faq">
+    <summary>Tôi không thấy bài tập mới trong lớp, phải làm sao?</summary>
+    <div class="faq-body">
+      <strong>Kiểm tra theo thứ tự:</strong>
+      <br>1. Mở tab <strong>Bài tập trên lớp</strong> (không phải Bảng tin) — bài tập có thể bị Topic ẩn dưới.
+      <br>2. Kéo xuống cuối — Classroom hiển thị bài mới nhất ở trên cùng.
+      <br>3. Kéo refresh app (vuốt từ trên xuống) hoặc Ctrl+F5 trên web.
+      <br>4. Kiểm tra bạn đang ở <em>đúng lớp</em> — học viên IELTS thường có 2-3 lớp song song.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>File nộp bài quá lớn, không upload được?</summary>
+    <div class="faq-body">Google Classroom giới hạn <strong>100 MB/file</strong>. Nếu file lớn hơn:
+      <br>• Nén ảnh xuống thấp hơn (dùng <a href="https://tinypng.com" target="_blank" rel="noopener">tinypng.com</a> miễn phí)
+      <br>• Quay video ngắn hơn hoặc giảm chất lượng xuống 720p
+      <br>• Tải file lên <strong>Google Drive</strong> trước, sau đó đính kèm bằng link Drive (giới hạn 5 TB)
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>Đã nộp bài rồi mà thấy ghi "Đã giao", không phải "Đã nộp"?</summary>
+    <div class="faq-body">Có thể bạn mới <em>đính kèm file</em> nhưng <strong>chưa nhấn nút "Nộp" (Turn in)</strong> màu xanh lá. Đính kèm xong phải nhấn "Nộp" thì hệ thống mới ghi nhận. Mở lại bài tập, kiểm tra trạng thái — nếu còn ghi "Đã giao", nhấn "Nộp" ngay.</div>
+  </details>
+
+  <details class="faq">
+    <summary>Giáo viên đã chấm nhưng tôi không thấy điểm?</summary>
+    <div class="faq-body">Có 2 khả năng:
+      <br>1. Giáo viên đã chấm nhưng <strong>chưa nhấn "Trả bài"</strong> (Return) — báo lại với giáo viên.
+      <br>2. Bạn đang xem ở app cũ — đóng app, mở lại; hoặc xem trên web tại classroom.google.com.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>Nộp bài trễ thì bị trừ điểm bao nhiêu?</summary>
+    <div class="faq-body">Tùy chính sách của từng giáo viên Mito English. Mặc định Classroom đánh dấu <span class="pill pill-red">Trễ</span> nhưng không tự trừ điểm — giáo viên chấm tay. Nếu có lý do chính đáng (ốm, sự cố), <strong>gửi Private comment</strong> cho giáo viên kèm bài làm.</div>
+  </details>
+
+  <details class="faq">
+    <summary>Học trên điện thoại có làm được Quiz không?</summary>
+    <div class="faq-body">Có. App Classroom mở Google Forms ngay trong app. Tuy nhiên với bài viết dài (Writing IELTS, Essay…) khuyến nghị làm trên <strong>máy tính</strong> để dễ gõ và bố cục.</div>
+  </details>
+
+  <details class="faq">
+    <summary>Phụ huynh có thể vào trực tiếp lớp của con không?</summary>
+    <div class="faq-body">Không thể vào với tư cách "phụ huynh độc lập" trừ khi tài khoản đó là Google Workspace for Education và giáo viên đã mời. Cách phổ biến là phụ huynh đăng ký <strong>Email tóm tắt Guardian</strong> hoặc đăng nhập chung tài khoản với con để xem.</div>
+  </details>
+
+  <h3 style="font-size:1.1rem;margin:28px 0 12px;color:#A50E0E">Cho Giáo viên</h3>
+
+  <details class="faq">
+    <summary>Học viên báo "không vào được lớp", phải xử lý sao?</summary>
+    <div class="faq-body">
+      <br>1. Kiểm tra mã lớp có còn đúng không (đã reset chưa?)
+      <br>2. Yêu cầu học viên gửi screenshot lỗi
+      <br>3. Đảm bảo học viên dùng <strong>đúng tài khoản Google</strong> đã đăng ký với Mito English
+      <br>4. Nếu vẫn lỗi, mời thủ công bằng email trong tab Mọi người
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>Có thể đăng bài cho nhiều lớp cùng lúc không?</summary>
+    <div class="faq-body">Có. Khi tạo bài tập, ở góc trên cùng có dropdown <strong>"Cho"</strong> → tích chọn nhiều lớp. Tuy nhiên <em>không thể</em> chọn từng học viên cụ thể từ các lớp khác nhau — phải đăng cho cả lớp.</div>
+  </details>
+
+  <details class="faq">
+    <summary>Sửa điểm sau khi đã trả bài được không?</summary>
+    <div class="faq-body">Được. Vào tab Grades → nhấn vào điểm cần sửa → nhập điểm mới → nhấn <strong>"Cập nhật"</strong>. Học viên sẽ nhận thông báo điểm thay đổi. Nên gửi kèm Private comment giải thích lý do.</div>
+  </details>
+
+  <details class="faq">
+    <summary>Lớp đã lưu trữ (Archive) muốn dạy lại có được không?</summary>
+    <div class="faq-body">Có thể khôi phục. Trang chủ Classroom → menu (☰) → <em>Lớp học đã lưu trữ</em> → chọn lớp → "⋮" → <em>Khôi phục</em>. Hoặc tốt hơn là tạo lớp mới và dùng <strong>"Tái sử dụng bài đăng"</strong> để copy nội dung sang.</div>
+  </details>
+
+  <details class="faq">
+    <summary>Có cách nào ngăn học viên copy bài của nhau không?</summary>
+    <div class="faq-body">
+      <br>• Khi tạo Assignment, chọn <strong>"Tạo bản sao cho mỗi học viên"</strong> — mỗi em có file riêng, không thấy bài bạn.
+      <br>• Với Quiz, bật <em>"Khóa chế độ trên Chromebook"</em> (chỉ áp dụng nếu trường dùng Chromebook).
+      <br>• Hạn chế bài về nhà — kiểm tra trực tiếp trên lớp với Mito English nếu cần.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>App Classroom bị crash / không vào được?</summary>
+    <div class="faq-body">
+      <br>1. Cập nhật app lên phiên bản mới nhất từ Play Store / App Store
+      <br>2. Tắt mở lại app
+      <br>3. Đăng xuất Google Account → đăng nhập lại
+      <br>4. Gỡ cài đặt và cài lại
+      <br>5. Vào bằng trình duyệt (Chrome) tại classroom.google.com như giải pháp tạm
+    </div>
+  </details>
+
+</div></div>
+
+<!-- ============ TAB 5: LIÊN HỆ ============ -->
+<div id="tab-contact" class="tab-content"><div class="container">
+
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin:32px 0 8px;text-align:center">Liên hệ Mito English</h2>
+  <p style="text-align:center;color:var(--txt2);margin-bottom:8px;font-size:.95rem">Cần hỗ trợ về Google Classroom hoặc khóa học? Liên hệ với chúng tôi ngay.</p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="cicon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      </div>
+      <div>
+        <h4>Hotline</h4>
+        <p>Liên hệ Mito English<br><small style="color:var(--txt2);font-weight:400">(Cập nhật số điện thoại)</small></p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="cicon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+      <div>
+        <h4>Email</h4>
+        <p><a href="mailto:info@mitoenglish.vn">info@mitoenglish.vn</a><br><small style="color:var(--txt2);font-weight:400">(Cập nhật email chính thức)</small></p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="cicon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <div>
+        <h4>Địa chỉ</h4>
+        <p>Mito English Center<br><small style="color:var(--txt2);font-weight:400">(Cập nhật địa chỉ chi nhánh)</small></p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="cicon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </div>
+      <div>
+        <h4>Website &amp; Mạng xã hội</h4>
+        <p><a href="#" target="_blank" rel="noopener">mitoenglish.vn</a><br><small style="color:var(--txt2);font-weight:400">Facebook · Zalo · YouTube</small></p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="cicon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <h4>Giờ hỗ trợ</h4>
+        <p>Thứ 2 - Thứ 7: 8:00 - 21:00<br><small style="color:var(--txt2);font-weight:400">Chủ nhật: 8:00 - 17:00</small></p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="cicon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h8M8 16h5M9 20H5a2 2 0 01-2-2V6a2 2 0 012-2h12a2 2 0 012 2v6M15 19l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h4>Hỗ trợ Google Classroom</h4>
+        <p><a href="https://support.google.com/edu/classroom" target="_blank" rel="noopener">support.google.com/edu/classroom</a><br><small style="color:var(--txt2);font-weight:400">Trang trợ giúp chính thức của Google</small></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gcard" style="margin-top:32px">
+    <h4>Mito English cam kết</h4>
+    <p style="font-size:.92rem;margin-bottom:12px">Đồng hành cùng học viên và phụ huynh từ ngày đầu cài đặt Classroom cho đến khi kết thúc khóa học. Mọi vướng mắc về kỹ thuật, hãy nhắn tin Zalo cho giáo viên chủ nhiệm — chúng tôi sẽ phản hồi trong vòng <strong>30 phút</strong> trong giờ hành chính.</p>
+    <p style="font-size:.85rem;color:var(--txt2);font-style:italic">Tài liệu này được cập nhật định kỳ. Vui lòng kiểm tra phiên bản mới nhất trên website Mito English.</p>
+  </div>
+
+</div></div>
+
+<footer>
+  <div class="ft-logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="#0F9D58"/>
+      <circle cx="12" cy="10" r="2.5" fill="#fff"/>
+      <path d="M6 17c0-2.5 2.7-4 6-4s6 1.5 6 4v1H6v-1z" fill="#fff"/>
+    </svg>
+    Mito English × Google Classroom
+  </div>
+  <p>Hướng dẫn sử dụng Google Classroom cho Trung tâm tiếng Anh Mito English</p>
+  <p style="margin-top:6px;font-size:.75rem;opacity:.7">© 2026 Mito English Center. Tài liệu nội bộ — Có thể chia sẻ cho học viên &amp; phụ huynh.</p>
+</footer>
+
+<script>
+function switchTab(t,el){
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:document.querySelector('.tab-nav').offsetTop-1,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
